@@ -1,0 +1,102 @@
+---
+alwaysApply: true
+---
+
+# Rule: Custom Flutter Folder & File Structure
+# Purpose: Always use this directory layout and file conventions for my projects.
+
+Directory Layout
+lib/
+  CommonFunctions/               # common utilities
+    - alert dialogs, popups, Firebase error loggers, helpers
+  Constants/
+    ApiURL/                      # API links/constants
+    ImageURLs/                   # Image paths
+      - class ImageConstants { static const google = "assets/icons/google.png"; }
+  Cubit/
+    <FeatureName>Cubit/          # every Cubit + State in its own folder
+      <feature>_cubit.dart
+      <feature>_state.dart
+  Flavor/                        # flavor setup files
+  Presentation/
+    Components/                  # custom widgets, textfields, components
+    Screens/                     # all screens go here
+
+Rules for Cursor
+- When I say “create a cubit <FeatureName>”, always generate:
+  lib/Cubit/<FeatureName>Cubit/<feature>_cubit.dart
+  lib/Cubit/<FeatureName>Cubit/<feature>_state.dart
+- Use `bloc` package for Cubit and emit proper states.
+- Always import:
+  - `package:bloc/bloc.dart`
+  - My local CommonFunctions utilities if error logging is needed
+- State file must include:
+  - Data class with fields (nullable by default)
+  - Factory constructor for JSON/map parsing if model-based
+- Cubit file must:
+  - Extend `Cubit<StateClass>`
+  - Initialize with default state
+  - Expose async functions for fetching/updating data
+  - Wrap try/catch with error logging via `CommonFunctions/Firebase_ErrorLog.dart`
+
+Constants
+- API links must go under `Constants/ApiURL/`.
+- Image paths must go under `Constants/ImageURLs/` inside `ImageConstants` class.
+
+Presentation
+- Place shared widgets in `Presentation/Components/`.
+- Place each app screen in `Presentation/Screens/`.
+
+General
+- If a folder doesn’t exist, Cursor must create it.
+- Always mirror this structure when creating new features.
+- Respect naming conventions: snake_case for files, PascalCase for classes.
+# Rule: Custom Flutter Folder & File Structure
+# Purpose: Always use this directory layout and file conventions for my projects.
+
+Directory Layout
+lib/
+  CommonFunctions/               # common utilities
+    - alert dialogs, popups, Firebase error loggers, helpers
+  Constants/
+    ApiURL/                      # API links/constants
+    ImageURLs/                   # Image paths
+      - class ImageConstants { static const google = "assets/icons/google.png"; }
+  Cubit/
+    <FeatureName>Cubit/          # every Cubit + State in its own folder
+      <feature>_cubit.dart
+      <feature>_state.dart
+  Flavor/                        # flavor setup files
+  Presentation/
+    Components/                  # custom widgets, textfields, components
+    Screens/                     # all screens go here
+
+Rules for Cursor
+- When I say “create a cubit <FeatureName>”, always generate:
+  lib/Cubit/<FeatureName>Cubit/<feature>_cubit.dart
+  lib/Cubit/<FeatureName>Cubit/<feature>_state.dart
+- Use `bloc` package for Cubit and emit proper states.
+- Always import:
+  - `package:bloc/bloc.dart`
+  - My local CommonFunctions utilities if error logging is needed
+- State file must include:
+  - Data class with fields (nullable by default)
+  - Factory constructor for JSON/map parsing if model-based
+- Cubit file must:
+  - Extend `Cubit<StateClass>`
+  - Initialize with default state
+  - Expose async functions for fetching/updating data
+  - Wrap try/catch with error logging via `CommonFunctions/Firebase_ErrorLog.dart`
+
+Constants
+- API links must go under `Constants/ApiURL/`.
+- Image paths must go under `Constants/ImageURLs/` inside `ImageConstants` class.
+
+Presentation
+- Place shared widgets in `Presentation/Components/`.
+- Place each app screen in `Presentation/Screens/`.
+
+General
+- If a folder doesn’t exist, Cursor must create it.
+- Always mirror this structure when creating new features.
+- Respect naming conventions: snake_case for files, PascalCase for classes.

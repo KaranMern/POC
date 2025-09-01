@@ -1,0 +1,45 @@
+---
+alwaysApply: true
+---
+## 📌 Function Naming
+- All functions/methods must be **camelCase**.
+- Initialization/setup methods should begin with `init` or `initial`.  
+  Example: `initialFunction()`, `initFirebase()`, `initRoutes()`.
+- Async methods should end with the action being performed.  
+  Example: `getExpenseCategory()`, `loadUserData()`, `fetchReport()`.
+
+---
+
+## 📌 Variable Naming
+- Use **camelCase** for variables and parameters.  
+  Example: `selectedDates`, `userEmail`, `categoryList`.
+- Boolean variables should start with **is/has/should**.  
+  Example: `isLoggedIn`, `hasError`, `shouldRetry`.
+- Constants should be in **PascalCase** or **UPPER_CASE** depending on context:
+  - App constants: `ApiBaseUrl`, `DefaultTimeout`
+  - Enum values: `income`, `expense`
+
+---
+
+## 📌 Widget Naming
+- Widget classes must be **PascalCase** and descriptive.
+- Reusable components in `Presentation/Components/` must end with `Widget`.  
+  Example: `CustomTextFieldWidget`, `PrimaryButtonWidget`.
+
+---
+
+## 📌 Model Naming
+- Data models use **PascalCase**.  
+  Example: `CategoryDropDown`, `UserProfile`.
+- Fields in models follow **camelCase**.  
+  Example: `createdAt`, `categoryId`, `userName`.
+
+---
+
+## 📌 Test Naming
+- Test file names mirror implementation file names with `_test.dart` suffix.  
+  Example: `add_expense_cubit_test.dart`.
+- Test descriptions should be in natural language.  
+  Example:  
+  ```dart
+  test('emits loaded state when categories are fetched successfully', () async { ... });

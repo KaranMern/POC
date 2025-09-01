@@ -1,0 +1,25 @@
+---
+alwaysApply: true
+---
+
+ Theming Rules
+- Must support **Light** and **Dark** themes.
+- Theme files:
+  - `themes/light_theme.dart`
+  - `themes/dark_theme.dart`
+- Use **ThemeData** for consistency:
+  - Colors: from `AppColors`
+  - Text styles: from `AppTextStyles`
+  - Icons: from `AppIcons`
+- No inline hard-coded colors → Always use `Theme.of(context)`.
+- Must include `theme` & `darkTheme` in `MaterialApp`. Theming Rules
+- Must support **Light** and **Dark** themes.
+- Theme files:
+  - `themes/light_theme.dart`
+  - `themes/dark_theme.dart`
+- Use **ThemeData** for consistency:
+  - Colors: from `AppColors`
+  - Text styles: from `AppTextStyles`
+  - Icons: from `AppIcons`
+- No inline hard-coded colors → Always use `Theme.of(context)`.
+- Must include `theme` & `darkTheme` in `MaterialApp`.
